@@ -2182,7 +2182,7 @@ a {
         <section class="rail-panel">
           <div class="rail-head">
             <span class="rail-title">答题卡</span>
-            <span class="rail-counter tabular" id="navProgress">0 / 36</span>
+            <span class="rail-counter tabular" id="navProgress">0 / 56</span>
           </div>
           <div id="navContainer"></div>
           <div class="nav-legend">
@@ -2211,7 +2211,7 @@ a {
         <div>
           <h2 class="folio-title" id="examMainTitle">《实用软件工程》期末模拟机考试卷</h2>
           <p class="folio-subtitle" id="examSubDesc">
-            单选 10×2分 · 判断 10×2分 · 填空 10×2分 · 简答 2×10分 · 程序填空 4×5分（满分 100 分）
+            单选 20×1分 · 判断 20×1分 · 填空 10×2分 · 简答 2×10分 · 程序填空 4×5分（共 56 题 · 满分 100 分）
           </p>
         </div>
       </div>
@@ -2470,13 +2470,13 @@ window.QUESTION_BANK = {
     "version": "2026.11",
     "examConfig": {
       "choice": {
-        "count": 10,
-        "scoreEach": 2,
+        "count": 20,
+        "scoreEach": 1,
         "label": "一、单项选择题"
       },
       "tf": {
-        "count": 10,
-        "scoreEach": 2,
+        "count": 20,
+        "scoreEach": 1,
         "label": "二、判断题"
       },
       "fill": {
@@ -10126,8 +10126,8 @@ window.QUESTION_BANK = {
   }
 
   const SECTION_META = [
-    { key: 'choice', title: '一、单项选择题', count: 10, scoreEach: 2, shortName: '单选' },
-    { key: 'tf',     title: '二、判断题',     count: 10, scoreEach: 2, shortName: '判断' },
+    { key: 'choice', title: '一、单项选择题', count: 20, scoreEach: 1, shortName: '单选' },
+    { key: 'tf',     title: '二、判断题',     count: 20, scoreEach: 1, shortName: '判断' },
     { key: 'fill',   title: '三、填空题',     count: 10, scoreEach: 2, shortName: '填空' },
     { key: 'short',  title: '四、简答题',     count: 2,  scoreEach: 10, shortName: '简答' },
     { key: 'code',   title: '五、程序填空题', count: 4,  scoreEach: 5, shortName: '程序' },
@@ -10528,7 +10528,7 @@ window.QUESTION_BANK = {
       : `《实用软件工程》期末模拟机考试卷（第 ${state.paperIndex} 套）`;
     document.getElementById('examSubDesc').textContent = state.isWrongDrill
       ? '全部抽取自错题本，答对满分后将自动从错题本中移除。'
-      : '单选 10×2分 · 判断 10×2分 · 填空 10×2分 · 简答 2×10分 · 程序填空 4×5分（满分 100 分）';
+      : '单选 20×1分 · 判断 20×1分 · 填空 10×2分 · 简答 2×10分 · 程序填空 4×5分（共 56 题 · 满分 100 分）';
   }
 
   function renderScorePanel() {
@@ -11145,7 +11145,7 @@ window.QUESTION_BANK = {
     const total = bank.choice.length + bank.tf.length + bank.fill.length + bank.short.length + bank.code.length;
     document.getElementById('bankStatsSummary').innerHTML = `
       <strong>当前已加载题库共 ${total} 题：</strong><br/>
-      单选 ${bank.choice.length} 题（抽10×2分） · 判断 ${bank.tf.length} 题（抽10×2分） · 填空 ${bank.fill.length} 题（抽10×2分） · 简答 ${bank.short.length} 题（抽2×10分） · 程序填空 ${bank.code.length} 题（内置10 + 补充${customCodes.length}，抽4×5分）
+      单选 ${bank.choice.length} 题（抽20×1分） · 判断 ${bank.tf.length} 题（抽20×1分） · 填空 ${bank.fill.length} 题（抽10×2分） · 简答 ${bank.short.length} 题（抽2×10分） · 程序填空 ${bank.code.length} 题（内置10 + 补充${customCodes.length}，抽4×5分）
     `;
     document.getElementById('customCodeCountNote').textContent = customCodes.length
       ? `已额外补充 ${customCodes.length} 道程序题`
