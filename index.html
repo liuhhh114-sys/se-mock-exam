@@ -2211,7 +2211,7 @@ a {
         <div>
           <h2 class="folio-title" id="examMainTitle">《实用软件工程》期末模拟机考试卷</h2>
           <p class="folio-subtitle" id="examSubDesc">
-            单选 15×2分 · 判断 10×2分 · 填空 10×2分 · 简答 1×10分 · 程序填空 4×4分（共 40 题 · 总分 96 分）
+            单选 15×2分 · 判断 10×2分 · 填空 10×2分 · 简答 1×10分 · 程序填空 4×5分（共 40 题 · 总分 100 分）
           </p>
         </div>
       </div>
@@ -2491,7 +2491,7 @@ window.QUESTION_BANK = {
       },
       "code": {
         "count": 4,
-        "scoreEach": 4,
+        "scoreEach": 5,
         "label": "五、程序填空题"
       }
     }
@@ -10131,7 +10131,7 @@ window.QUESTION_BANK = {
     { key: 'tf',     title: '二、判断题',     count: 10, scoreEach: 2, shortName: '判断' },
     { key: 'fill',   title: '三、填空题',     count: 10, scoreEach: 2, shortName: '填空' },
     { key: 'short',  title: '四、简答题',     count: 1,  scoreEach: 10, shortName: '简答' },
-    { key: 'code',   title: '五、程序填空题', count: 4,  scoreEach: 4, shortName: '程序' },
+    { key: 'code',   title: '五、程序填空题', count: 4,  scoreEach: 5, shortName: '程序' },
   ];
 
   const state = {
@@ -10529,7 +10529,7 @@ window.QUESTION_BANK = {
       : `《实用软件工程》期末模拟机考试卷（第 ${state.paperIndex} 套）`;
     document.getElementById('examSubDesc').textContent = state.isWrongDrill
       ? '全部抽取自错题本，答对满分后将自动从错题本中移除。'
-      : '单选 15×2分 · 判断 10×2分 · 填空 10×2分 · 简答 1×10分 · 程序填空 4×4分（共 40 题 · 总分 96 分）';
+      : '单选 15×2分 · 判断 10×2分 · 填空 10×2分 · 简答 1×10分 · 程序填空 4×5分（共 40 题 · 总分 100 分）';
   }
 
   function renderScorePanel() {
@@ -11146,7 +11146,7 @@ window.QUESTION_BANK = {
     const total = bank.choice.length + bank.tf.length + bank.fill.length + bank.short.length + bank.code.length;
     document.getElementById('bankStatsSummary').innerHTML = `
       <strong>当前已加载题库共 ${total} 题：</strong><br/>
-      单选 ${bank.choice.length} 题（抽15×2分） · 判断 ${bank.tf.length} 题（抽10×2分） · 填空 ${bank.fill.length} 题（抽10×2分） · 简答 ${bank.short.length} 题（抽1×10分） · 程序填空 ${bank.code.length} 题（内置10 + 补充${customCodes.length}，抽4×4分）
+      单选 ${bank.choice.length} 题（抽15×2分） · 判断 ${bank.tf.length} 题（抽10×2分） · 填空 ${bank.fill.length} 题（抽10×2分） · 简答 ${bank.short.length} 题（抽1×10分） · 程序填空 ${bank.code.length} 题（内置10 + 补充${customCodes.length}，抽4×5分）
     `;
     document.getElementById('customCodeCountNote').textContent = customCodes.length
       ? `已额外补充 ${customCodes.length} 道程序题`
