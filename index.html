@@ -2075,6 +2075,66 @@ a {
 }
 
 /* ==========================================================================
+   Choice & True/False Full Practice Bank (All 248 Questions)
+   ========================================================================== */
+.obj-autonext-toggle {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule-hairline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.obj-autonext-toggle input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent-action);
+  cursor: pointer;
+}
+
+.obj-nav-grid {
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.obj-search-wrap {
+  flex: 1 1 210px;
+  min-width: 180px;
+  max-width: 300px;
+}
+
+.obj-search-input {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+.btn-star.active {
+  background: var(--state-warn-tint);
+  border-color: var(--state-warn-rule);
+  color: var(--state-warn);
+}
+
+.obj-quiz-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#viewObjDrill .sheet-row {
+  grid-template-columns: 60px minmax(0, 1fr) 178px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints & Reduced Motion
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2114,16 +2174,21 @@ a {
   }
   .mode-switcher {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
   }
   .mode-tab {
+    flex: 1 1 auto;
     justify-content: center;
-    height: 34px;
-    padding: 0 4px;
+    height: 32px;
+    padding: 0 8px;
     font-size: 0.76rem;
     gap: 3px;
+  }
+  .obj-search-wrap {
+    max-width: none;
+    width: 100%;
   }
   .tricky-quiz-banner {
     margin-left: var(--sp-4);
@@ -2169,6 +2234,7 @@ a {
   }
   .q-item,
   .sheet-row,
+  #viewObjDrill .sheet-row,
   .point-row {
     grid-template-columns: 1fr;
     gap: var(--sp-2);
@@ -2236,6 +2302,7 @@ a {
         <h1 class="brand-name">软件工程 · 机考备考台</h1>
         <nav class="mode-switcher" id="workspaceSwitcher" aria-label="学习模式切换">
           <button type="button" class="mode-tab active" data-workspace="exam">模拟机考</button>
+          <button type="button" class="mode-tab" data-workspace="obj">选判题库 <span class="mode-count tabular">248</span></button>
           <button type="button" class="mode-tab" data-workspace="fill">填空专项 <span class="mode-count tabular">119</span></button>
           <button type="button" class="mode-tab" data-workspace="short">简答背诵 <span class="mode-count tabular">9</span></button>
           <button type="button" class="mode-tab mode-tab-tricky" data-workspace="tricky">易错专刷 <span class="mode-count tabular">35</span></button>
@@ -2389,7 +2456,91 @@ a {
     </main>
   </div>
 
-  <!-- View 2: Fill-in-the-Blank Specialized Memory Studio (All 119 Questions) -->
+  <!-- View 2: Choice & True/False Full Practice Bank (All 248 Questions) -->
+  <div class="workspace" id="viewObjDrill" style="display:none;">
+    <aside class="rail" aria-label="选判题库筛选与进度">
+      <button type="button" class="mobile-rail-toggle" data-toggle-rail="obj" aria-expanded="false">
+        <span>筛选题型与 248 题刷题进度</span>
+        <span class="mobile-rail-arrow">展开</span>
+      </button>
+
+      <div class="rail-collapsible">
+        <section class="rail-panel">
+          <div class="rail-head">
+            <span class="rail-title">选判掌握度总览</span>
+            <button type="button" class="btn btn-sm" id="btnResetObjMastery">重置记录</button>
+          </div>
+          <div class="mastery-summary tabular" id="objMasterySummary"></div>
+          <div class="cov-track" style="height:6px; margin-top:10px;">
+            <div class="cov-fill" id="objMasteryBar" style="width:0%; background:var(--state-ok);"></div>
+          </div>
+          <label class="obj-autonext-toggle" title="开启后在逐题刷题模式下答对自动跳转下一题，刷题更流畅">
+            <input type="checkbox" id="chkObjAutoNext" />
+            <span>答对自动跳转下一题（极速刷题）</span>
+          </label>
+        </section>
+
+        <section class="rail-panel">
+          <div class="rail-head">
+            <span class="rail-title">按题型与状态筛选</span>
+          </div>
+          <div class="filter-stack" id="objFilters"></div>
+        </section>
+
+        <section class="rail-panel">
+          <div class="rail-head">
+            <span class="rail-title">当前队列题号</span>
+            <span class="rail-counter tabular" id="objQueuePos">1 / 248</span>
+          </div>
+          <div class="nav-grid obj-nav-grid" id="objJumpGrid"></div>
+          <div class="nav-legend">
+            <span class="legend-item"><span class="swatch"></span>未刷</span>
+            <span class="legend-item"><span class="swatch swatch-ok"></span>已掌握</span>
+            <span class="legend-item"><span class="swatch swatch-err"></span>薄弱待刷</span>
+            <span class="legend-item"><span class="swatch swatch-flag"></span>已收藏</span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <main class="folio">
+      <div class="folio-header">
+        <div>
+          <h2 class="folio-title">选择判断专项刷题库</h2>
+          <p class="folio-subtitle">
+            全量覆盖 248 道客观题（单选 137 题 + 判断 111 题）· 支持顺序/乱序极速刷题、错题自动回炉、关键词检索、收藏夹、25 题随堂小测与考前速背清单
+          </p>
+        </div>
+        <div class="drill-mode-bar" id="objSubModeBar">
+          <button type="button" class="btn btn-primary" data-obj-mode="card">逐题刷题</button>
+          <button type="button" class="btn" data-obj-mode="quiz">随堂小测</button>
+          <button type="button" class="btn" data-obj-mode="sheet">速背清单</button>
+        </div>
+      </div>
+
+      <div class="drill-toolbar" id="objToolbar">
+        <div class="drill-toolbar-left">
+          <select id="objOrderSelect" class="form-input" style="width:auto; height:32px; padding:0 10px; font-size:0.8125rem;" aria-label="排序方式">
+            <option value="default">按原题顺序（单选→判断）</option>
+            <option value="unseen">未刷 / 薄弱优先</option>
+            <option value="random">完全随机混刷</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="btnObjReshuffle">随机洗牌</button>
+          <div class="obj-search-wrap">
+            <input type="search" id="objSearchInput" class="form-input obj-search-input" placeholder="搜索题干关键词（如：瀑布、耦合、CMM）..." aria-label="搜索选择判断题" />
+          </div>
+        </div>
+        <div class="drill-toolbar-right" id="objSheetControls" style="display:none;">
+          <button type="button" class="btn btn-sm" id="btnObjSheetHideAll">全部遮盖自测</button>
+          <button type="button" class="btn btn-sm" id="btnObjSheetShowAll">全部展开答案</button>
+        </div>
+      </div>
+
+      <div id="objDrillStage"></div>
+    </main>
+  </div>
+
+  <!-- View 3: Fill-in-the-Blank Specialized Memory Studio (All 119 Questions) -->
   <div class="workspace" id="viewFillDrill" style="display:none;">
     <aside class="rail" aria-label="填空专项筛选与进度">
       <button type="button" class="mobile-rail-toggle" data-toggle-rail="fill" aria-expanded="false">
@@ -11568,6 +11719,8 @@ window.QUESTION_BANK = {
   const STORE_SHORT_MASTERY = 'se_mock_v1_short_mastery';
   const STORE_TRICKY_MASTERY = 'se_mock_v1_tricky_mastery';
   const STORE_TRICKY_STRICT = 'se_mock_v1_tricky_strict';
+  const STORE_OBJ_MASTERY = 'se_mock_v1_obj_mastery';
+  const STORE_OBJ_AUTONEXT = 'se_mock_v1_obj_autonext';
 
   const loadJSON = (k, fb) => {
     try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; }
@@ -11609,6 +11762,8 @@ window.QUESTION_BANK = {
     });
 
     document.getElementById('viewExam').style.display = mode === 'exam' ? '' : 'none';
+    const objEl = document.getElementById('viewObjDrill');
+    if (objEl) objEl.style.display = mode === 'obj' ? '' : 'none';
     document.getElementById('viewFillDrill').style.display = mode === 'fill' ? '' : 'none';
     document.getElementById('viewShortDrill').style.display = mode === 'short' ? '' : 'none';
     const trickyEl = document.getElementById('viewTrickyDrill');
@@ -11617,11 +11772,16 @@ window.QUESTION_BANK = {
     document.getElementById('examShellControls').style.display = mode === 'exam' ? '' : 'none';
     document.getElementById('drillShellControls').style.display = mode === 'exam' ? 'none' : '';
 
+    if (typeof cancelObjAutoNext === 'function') cancelObjAutoNext();
+
     if (mode === 'exam') {
       resumeTimerFromDrill();
     } else {
       pauseTimerForDrill();
-      if (mode === 'fill') {
+      if (mode === 'obj') {
+        document.getElementById('drillShellSummary').textContent = '选判题库 · 248 道单选判断全量刷题';
+        renderObjDrillAll();
+      } else if (mode === 'fill') {
         document.getElementById('drillShellSummary').textContent = '填空专项 · 119 题全量记忆训练';
         renderFillDrillAll();
       } else if (mode === 'short') {
@@ -11666,7 +11826,7 @@ window.QUESTION_BANK = {
   document.querySelectorAll('.rail-collapsible').forEach(box => {
     box.addEventListener('click', (e) => {
       if (window.innerWidth > 1024) return;
-      if (e.target.closest('[data-jump], [data-fill-jump], [data-short-select], [data-fill-filter], [data-tricky-jump], [data-tricky-filter]')) {
+      if (e.target.closest('[data-jump], [data-fill-jump], [data-short-select], [data-fill-filter], [data-tricky-jump], [data-tricky-filter], [data-obj-jump], [data-obj-filter]')) {
         closeMobileRail(box.closest('.rail'));
       }
     });
@@ -13613,9 +13773,966 @@ window.QUESTION_BANK = {
     });
   }
 
+  // =========================================================================
+  // MODULE D: Choice & True/False Full Practice Bank (All 248 Questions)
+  // =========================================================================
+  const TRICKY_TIP_BY_ID = Object.fromEntries(TRICKY_CURATED.map(x => [x.id, x]));
+
+  const OBJ_BANK = [
+    ...window.QUESTION_BANK.choice.map((q, i) => ({
+      oIdx: i + 1,
+      type: 'choice',
+      id: q.id,
+      origId: q.origId,
+      q,
+    })),
+    ...window.QUESTION_BANK.tf.map((q, i) => ({
+      oIdx: window.QUESTION_BANK.choice.length + i + 1,
+      type: 'tf',
+      id: q.id,
+      origId: q.origId,
+      q,
+    })),
+  ];
+
+  const OBJ_FILTERS = [
+    { key: 'all', label: '全部选择判断' },
+    { key: 'choice', label: '仅单项选择题' },
+    { key: 'tf', label: '仅判断题' },
+    { key: 'unseen', label: '未刷题目' },
+    { key: 'weak', label: '错题 / 薄弱待刷' },
+    { key: 'starred', label: '已收藏重点题' },
+  ];
+
+  const objState = {
+    filter: 'all',
+    order: 'default',       // 'default' | 'unseen' | 'random'
+    search: '',
+    subMode: 'card',        // 'card' | 'quiz' | 'sheet'
+    autoNext: Boolean(loadJSON(STORE_OBJ_AUTONEXT, false)),
+    queue: [],
+    idx: 0,
+    cardAnswer: null,
+    cardChecked: false,
+    cardResult: null,
+    // Quiz mode state (batch of 25 / 50 / all)
+    quizSize: 25,           // 25 | 50 | 0 (0 = all)
+    quizItems: [],
+    quizAnswers: {},
+    quizSubmitted: false,
+    quizResults: {},
+    // Sheet mode state
+    sheetMaskMode: 'masked', // 'masked' | 'shown'
+    sheetRevealed: {},
+  };
+
+  let objAutoNextTimer = null;
+  function cancelObjAutoNext() {
+    if (objAutoNextTimer) {
+      clearTimeout(objAutoNextTimer);
+      objAutoNextTimer = null;
+    }
+  }
+
+  function getObjMastery() {
+    return loadJSON(STORE_OBJ_MASTERY, {}); // { id: { status: 'mastered'|'weak'|'unseen', streak, wrong, starred } }
+  }
+
+  function recordObjOutcome(id, isCorrect) {
+    const map = getObjMastery();
+    const cur = map[id] || { status: 'unseen', streak: 0, wrong: 0, starred: false };
+    if (isCorrect) {
+      map[id] = { ...cur, status: 'mastered', streak: (cur.streak || 0) + 1 };
+    } else {
+      map[id] = { ...cur, status: 'weak', streak: 0, wrong: (cur.wrong || 0) + 1 };
+    }
+    saveJSON(STORE_OBJ_MASTERY, map);
+    return map[id];
+  }
+
+  function setObjManualStatus(id, status) {
+    const map = getObjMastery();
+    const cur = map[id] || { status: 'unseen', streak: 0, wrong: 0, starred: false };
+    if (status === 'mastered') {
+      map[id] = { ...cur, status: 'mastered', streak: Math.max(1, cur.streak || 0) };
+    } else if (status === 'weak') {
+      map[id] = { ...cur, status: 'weak', streak: 0, wrong: (cur.wrong || 0) + 1 };
+    } else {
+      if (cur.starred) map[id] = { status: 'unseen', streak: 0, wrong: 0, starred: true };
+      else delete map[id];
+    }
+    saveJSON(STORE_OBJ_MASTERY, map);
+  }
+
+  function toggleObjStar(id) {
+    const map = getObjMastery();
+    const cur = map[id] || { status: 'unseen', streak: 0, wrong: 0, starred: false };
+    const next = !cur.starred;
+    map[id] = { ...cur, starred: next };
+    saveJSON(STORE_OBJ_MASTERY, map);
+    return next;
+  }
+
+  function matchesObjSearch(item, kw) {
+    if (!kw) return true;
+    const q = item.q;
+    const hay = [
+      q.question,
+      ...(q.options ? q.options.map(o => o.text) : []),
+      q.note || '',
+      TRICKY_TIP_BY_ID[item.id]?.tag || '',
+    ].join(' ').toLowerCase();
+    return hay.includes(kw);
+  }
+
+  function getFilteredObj(filterKey, includeSearch = true) {
+    const mastery = getObjMastery();
+    const kw = includeSearch ? (objState.search || '').trim().toLowerCase() : '';
+    let base;
+    switch (filterKey) {
+      case 'choice':  base = OBJ_BANK.filter(item => item.type === 'choice'); break;
+      case 'tf':      base = OBJ_BANK.filter(item => item.type === 'tf'); break;
+      case 'unseen':  base = OBJ_BANK.filter(item => !mastery[item.id]?.status || mastery[item.id].status === 'unseen'); break;
+      case 'weak':    base = OBJ_BANK.filter(item => mastery[item.id]?.status === 'weak'); break;
+      case 'starred': base = OBJ_BANK.filter(item => Boolean(mastery[item.id]?.starred)); break;
+      default:        base = OBJ_BANK.slice();
+    }
+    return kw ? base.filter(item => matchesObjSearch(item, kw)) : base;
+  }
+
+  function buildObjQueue(preserveCurrent = false) {
+    cancelObjAutoNext();
+    const prevId = preserveCurrent && objState.queue[objState.idx] ? objState.queue[objState.idx].id : null;
+    let list = getFilteredObj(objState.filter, true);
+    const mastery = getObjMastery();
+
+    if (objState.order === 'random') {
+      list = shuffle(list);
+    } else if (objState.order === 'unseen') {
+      const rank = item => {
+        const st = mastery[item.id]?.status;
+        if (st === 'weak') return 0;
+        if (st === 'mastered') return 2;
+        return 1;
+      };
+      list.sort((a, b) => rank(a) - rank(b) || (mastery[b.id]?.wrong || 0) - (mastery[a.id]?.wrong || 0) || a.oIdx - b.oIdx);
+    } else {
+      list.sort((a, b) => a.oIdx - b.oIdx);
+    }
+
+    objState.queue = list;
+    if (prevId) {
+      const found = list.findIndex(item => item.id === prevId);
+      objState.idx = found >= 0 ? found : 0;
+    } else {
+      objState.idx = 0;
+    }
+    resetObjCard();
+    buildObjQuizBatch();
+  }
+
+  function resetObjCard() {
+    cancelObjAutoNext();
+    objState.cardAnswer = null;
+    objState.cardChecked = false;
+    objState.cardResult = null;
+  }
+
+  function buildObjQuizBatch() {
+    const dedup = objState.queue.filter((item, idx, arr) => arr.findIndex(x => x.id === item.id) === idx);
+    if (objState.quizSize > 0 && dedup.length > objState.quizSize) {
+      // Prioritize weak & unseen questions when building a 25/50 quiz batch
+      const mastery = getObjMastery();
+      const weak = shuffle(dedup.filter(x => mastery[x.id]?.status === 'weak'));
+      const unseen = shuffle(dedup.filter(x => !mastery[x.id]?.status || mastery[x.id].status === 'unseen'));
+      const mastered = shuffle(dedup.filter(x => mastery[x.id]?.status === 'mastered'));
+      objState.quizItems = [...weak, ...unseen, ...mastered].slice(0, objState.quizSize);
+    } else {
+      objState.quizItems = objState.order === 'random' ? shuffle(dedup) : dedup.slice();
+    }
+    objState.quizAnswers = {};
+    objState.quizSubmitted = false;
+    objState.quizResults = {};
+  }
+
+  function requeueObjItem(item, offset) {
+    const upcoming = objState.queue.slice(objState.idx + 1, objState.idx + 8);
+    if (!upcoming.some(x => x.id === item.id)) {
+      const insertAt = Math.min(objState.queue.length, objState.idx + offset);
+      objState.queue.splice(insertAt, 0, item);
+      return true;
+    }
+    return false;
+  }
+
+  function objDisplayAnswer(item) {
+    if (item.type === 'choice') {
+      const opt = item.q.options.find(o => o.key === item.q.answer);
+      return opt ? `${opt.key}. ${opt.text}` : item.q.answer;
+    }
+    return item.q.answer ? '正确（√）' : '错误（×）';
+  }
+
+  function renderObjDrillAll() {
+    const chk = document.getElementById('chkObjAutoNext');
+    if (chk) chk.checked = objState.autoNext;
+    if (!objState.queue.length && objState.filter === 'all' && !objState.search.trim()) {
+      buildObjQueue(false);
+    }
+    renderObjRail();
+    renderObjToolbar();
+    renderObjStage();
+  }
+
+  function renderObjRail() {
+    const mastery = getObjMastery();
+    let mastered = 0, weak = 0;
+    for (const item of OBJ_BANK) {
+      const st = mastery[item.id]?.status;
+      if (st === 'mastered') mastered += 1;
+      else if (st === 'weak') weak += 1;
+    }
+    const unseen = OBJ_BANK.length - mastered - weak;
+    const pct = OBJ_BANK.length ? Math.round((mastered / OBJ_BANK.length) * 100) : 0;
+
+    document.getElementById('objMasterySummary').innerHTML = `
+      <div class="mastery-stat"><span class="mastery-stat-num ok">${mastered}</span><span class="mastery-stat-label">已掌握</span></div>
+      <div class="mastery-stat"><span class="mastery-stat-num weak">${weak}</span><span class="mastery-stat-label">薄弱</span></div>
+      <div class="mastery-stat"><span class="mastery-stat-num">${unseen}</span><span class="mastery-stat-label">未刷</span></div>
+    `;
+    document.getElementById('objMasteryBar').style.width = `${pct}%`;
+
+    const filterEl = document.getElementById('objFilters');
+    filterEl.innerHTML = OBJ_FILTERS.map(f => {
+      const cnt = getFilteredObj(f.key, false).length;
+      return `<button type="button" class="filter-row-btn ${objState.filter === f.key ? 'active' : ''}" data-obj-filter="${f.key}">
+        <span>${f.label}</span>
+        <span class="tabular" style="font-family:var(--font-mono); font-size:0.75rem;">${cnt}</span>
+      </button>`;
+    }).join('');
+
+    filterEl.querySelectorAll('[data-obj-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        objState.filter = btn.dataset.objFilter;
+        buildObjQueue(false);
+        renderObjDrillAll();
+      });
+    });
+
+    const displayList = objState.subMode === 'quiz'
+      ? objState.quizItems
+      : objState.subMode === 'card'
+        ? objState.queue
+        : objState.queue.filter((item, idx, arr) => arr.findIndex(x => x.id === item.id) === idx);
+
+    const qLen = displayList.length;
+    document.getElementById('objQueuePos').textContent = qLen
+      ? (objState.subMode === 'card' ? `${objState.idx + 1} / ${qLen}` : `共 ${qLen} 题`)
+      : '0 / 0';
+
+    const gridEl = document.getElementById('objJumpGrid');
+    gridEl.innerHTML = displayList.map((item, i) => {
+      const rec = mastery[item.id];
+      const st = rec?.status;
+      let cls = 'nav-tile tabular';
+      if (st === 'mastered') cls += ' correct';
+      else if (st === 'weak') cls += ' wrong';
+      if (rec?.starred) cls += ' flagged';
+      if (objState.subMode === 'card' && i === objState.idx) cls += ' current-tile';
+      const label = (objState.filter === 'choice' || objState.filter === 'tf') ? item.origId : (i + 1);
+      return `<button type="button" class="${cls}" data-obj-jump="${i}" title="${TYPE_LABELS[item.type]} #${item.origId}">${label}</button>`;
+    }).join('');
+
+    gridEl.querySelectorAll('[data-obj-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetIdx = Number(btn.dataset.objJump);
+        if (objState.subMode === 'card') {
+          objState.idx = targetIdx;
+          resetObjCard();
+          renderObjDrillAll();
+        } else if (objState.subMode === 'quiz') {
+          const el = document.getElementById(`objQuizRow_${displayList[targetIdx].id}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          const el = document.getElementById(`objSheetRow_${displayList[targetIdx].id}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  }
+
+  function renderObjToolbar() {
+    document.querySelectorAll('#objSubModeBar [data-obj-mode]').forEach(btn => {
+      btn.className = btn.dataset.objMode === objState.subMode ? 'btn btn-primary' : 'btn';
+    });
+    document.getElementById('objOrderSelect').value = objState.order;
+    document.getElementById('objSheetControls').style.display = objState.subMode === 'sheet' ? '' : 'none';
+  }
+
+  function renderObjStage() {
+    const stage = document.getElementById('objDrillStage');
+    if (objState.queue.length === 0) {
+      const msg = objState.search.trim()
+        ? `没有找到包含「${escapeHtml(objState.search.trim())}」的选择或判断题。`
+        : objState.filter === 'weak'
+          ? '目前没有薄弱错题，继续保持！'
+          : objState.filter === 'starred'
+            ? '收藏夹还是空的，刷题时点击「收藏」即可把重点题收进来。'
+            : '当前筛选条件下没有剩余题目（这一组已全部刷完！）。';
+      stage.innerHTML = `<div class="empty-box">
+        ${msg}<br/>
+        <button type="button" class="btn btn-primary" id="btnObjShowAllBack" style="margin-top:14px;">切换回全部 248 题</button>
+      </div>`;
+      const backBtn = document.getElementById('btnObjShowAllBack');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          objState.filter = 'all';
+          objState.search = '';
+          const inp = document.getElementById('objSearchInput');
+          if (inp) inp.value = '';
+          buildObjQueue(false);
+          renderObjDrillAll();
+        });
+      }
+      return;
+    }
+
+    if (objState.subMode === 'card') renderObjCardView(stage);
+    else if (objState.subMode === 'quiz') renderObjQuizView(stage);
+    else renderObjSheetView(stage);
+  }
+
+  function renderObjStatusBadge(id) {
+    const rec = getObjMastery()[id];
+    if (rec?.status === 'mastered') return `<span class="tag tag-ok">${SVG.check} 已掌握</span>`;
+    if (rec?.status === 'weak') return `<span class="tag tag-err">薄弱 · 错 ${rec.wrong} 次</span>`;
+    return '<span class="tag">未刷</span>';
+  }
+
+  function renderObjCardView(stage) {
+    const item = objState.queue[objState.idx];
+    const q = item.q;
+    const rec = getObjMastery()[item.id];
+    const isStarred = Boolean(rec?.starred);
+    const isRetrySlot = objState.queue.slice(0, objState.idx).some(x => x.id === item.id);
+    const trickyMeta = TRICKY_TIP_BY_ID[item.id];
+
+    let bodyHtml = '';
+    if (item.type === 'choice') {
+      const optsHtml = q.options.map(opt => {
+        let cls = 'opt-row';
+        if (objState.cardChecked) {
+          cls += ' locked';
+          if (opt.key === q.answer) cls += ' opt-correct';
+          else if (objState.cardAnswer === opt.key) cls += ' opt-wrong';
+        } else if (objState.cardAnswer === opt.key) {
+          cls += ' selected';
+        }
+        return `<div class="${cls}" role="button" tabindex="${objState.cardChecked ? -1 : 0}" data-oc-opt="${opt.key}">
+          <span class="opt-letter">${opt.key}</span>
+          <span class="opt-text">${escapeHtml(opt.text)}</span>
+        </div>`;
+      }).join('');
+      bodyHtml = `<div class="drill-card-stem">${escapeHtml(q.question)}</div>
+        <div class="opt-list tricky-card-opts">${optsHtml}</div>`;
+    } else {
+      const makeBtn = (val, label) => {
+        let cls = 'tf-choice';
+        if (objState.cardChecked) {
+          if (val === q.answer) cls += ' opt-correct';
+          else if (objState.cardAnswer === val) cls += ' opt-wrong';
+        } else if (objState.cardAnswer === val) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" data-oc-tf="${val}" ${objState.cardChecked ? 'disabled' : ''}>${label}</button>`;
+      };
+      bodyHtml = `<div class="drill-card-stem">${escapeHtml(q.question)}</div>
+        <div class="tf-pair tricky-card-opts">
+          ${makeBtn(true, `${SVG.check} 正确（√）`)}
+          ${makeBtn(false, `${SVG.cross} 错误（×）`)}
+        </div>`;
+    }
+
+    let actionHtml = '';
+    if (!objState.cardChecked) {
+      actionHtml = `
+        <span style="font-size:0.84rem; color:var(--ink-muted);">点击选项立即判分（${item.type === 'choice' ? '快捷键 A-D / 1-4' : '快捷键 1=正确 / 2=错误'} · S 收藏）</span>
+        <button type="button" class="btn" id="btnObjGiveUp">拿不准 · 直接看答案</button>
+      `;
+    } else {
+      actionHtml = `
+        <button type="button" class="btn btn-primary" id="btnObjNextPrimary">下一题 (Enter / →)</button>
+        <button type="button" class="btn" id="btnObjRetrySame">再做一遍</button>
+      `;
+    }
+
+    let resultHtml = '';
+    if (objState.cardChecked && objState.cardResult) {
+      const r = objState.cardResult;
+      resultHtml = `<div class="grade-annotation">
+        <div class="anno-row">
+          <div>
+            <span class="tag ${r.ok ? 'tag-ok' : 'tag-err'}" style="margin-right:8px;">
+              ${r.ok ? `${SVG.check} 回答正确，已记为掌握` : `${SVG.cross} 答错了，已自动加入稍后回炉重考`}
+            </span>
+            <span class="anno-key">标准答案</span>
+            <span class="anno-ans">${escapeHtml(objDisplayAnswer(item))}</span>
+          </div>
+          <div class="drill-action-group">
+            <button type="button" class="btn btn-sm" id="btnObjMarkOk">标为已掌握</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="btnObjMarkWeak">标为薄弱（回炉）</button>
+          </div>
+        </div>
+        ${q.note ? `<div class="anno-note">${escapeHtml(q.note)}</div>` : ''}
+        ${trickyMeta ? `<div class="tricky-tip-box"><strong>避坑点拨：</strong>${escapeHtml(trickyMeta.tip)}</div>` : ''}
+      </div>`;
+    }
+
+    stage.innerHTML = `<div class="drill-card-stage">
+      <div class="drill-card-meta">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="tag">${TYPE_LABELS[item.type]}</span>
+          <span class="tag tabular">原题 #${q.origId}</span>
+          ${trickyMeta ? '<span class="tag tricky-requeue-badge">高频易错</span>' : ''}
+          ${isRetrySlot ? '<span class="tag tricky-requeue-badge">回炉重考</span>' : ''}
+          ${renderObjStatusBadge(item.id)}
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn btn-sm btn-star ${isStarred ? 'active' : ''}" id="btnObjToggleStar">
+            ${isStarred ? SVG.flagOn : SVG.flagOff}
+            <span>${isStarred ? '已收藏' : '收藏'}</span>
+          </button>
+          <span class="tabular" style="font-size:0.84rem; color:var(--ink-muted);">第 ${objState.idx + 1} / ${objState.queue.length} 题</span>
+        </div>
+      </div>
+
+      ${bodyHtml}
+
+      <div class="drill-action-row">
+        <div class="drill-action-group">${actionHtml}</div>
+      </div>
+
+      ${resultHtml}
+
+      <div class="drill-nav-footer">
+        <button type="button" class="btn" id="btnObjPrev" ${objState.idx === 0 ? 'disabled' : ''}>上一题 (←)</button>
+        <span style="font-size:0.8rem; color:var(--ink-muted);">快捷键：选择 A-D/1-4 · 判断 1/2 · 切题 ←/→/Enter · 收藏 S</span>
+        <button type="button" class="btn" id="btnObjNext" ${objState.idx >= objState.queue.length - 1 ? 'disabled' : ''}>跳过下一题 (→)</button>
+      </div>
+    </div>`;
+
+    if (item.type === 'choice' && !objState.cardChecked) {
+      stage.querySelectorAll('[data-oc-opt]').forEach(el => {
+        const pick = () => submitObjCard(el.dataset.ocOpt, false);
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      });
+    } else if (item.type === 'tf' && !objState.cardChecked) {
+      stage.querySelectorAll('[data-oc-tf]').forEach(btn => {
+        btn.addEventListener('click', () => submitObjCard(btn.dataset.ocTf === 'true', false));
+      });
+    }
+
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    bind('btnObjGiveUp', () => submitObjCard(null, true));
+    bind('btnObjNextPrimary', goNextObjCard);
+    bind('btnObjRetrySame', () => { resetObjCard(); renderObjStage(); });
+    bind('btnObjPrev', goPrevObjCard);
+    bind('btnObjNext', goNextObjCard);
+    bind('btnObjToggleStar', () => {
+      const starred = toggleObjStar(item.id);
+      showToast(starred ? '已加入收藏夹' : '已取消收藏');
+      renderObjDrillAll();
+    });
+    bind('btnObjMarkOk', () => {
+      cancelObjAutoNext();
+      setObjManualStatus(item.id, 'mastered');
+      showToast('已标记为掌握');
+      renderObjDrillAll();
+    });
+    bind('btnObjMarkWeak', () => {
+      cancelObjAutoNext();
+      setObjManualStatus(item.id, 'weak');
+      requeueObjItem(item, 5);
+      showToast('已标为薄弱，稍后自动回炉重考');
+      renderObjDrillAll();
+    });
+  }
+
+  function submitObjCard(answerVal, gaveUp) {
+    const item = objState.queue[objState.idx];
+    if (!item || objState.cardChecked) return;
+    cancelObjAutoNext();
+
+    const ok = !gaveUp && answerVal === item.q.answer;
+    objState.cardAnswer = gaveUp ? null : answerVal;
+    objState.cardChecked = true;
+    objState.cardResult = { ok };
+    recordObjOutcome(item.id, ok);
+
+    if (!ok) {
+      requeueObjItem(item, 5);
+    }
+
+    renderObjDrillAll();
+
+    if (ok && objState.autoNext && objState.idx < objState.queue.length - 1) {
+      objAutoNextTimer = setTimeout(() => {
+        objAutoNextTimer = null;
+        if (activeWorkspace === 'obj' && objState.subMode === 'card' && objState.cardChecked) {
+          goNextObjCard();
+        }
+      }, 420);
+    }
+  }
+
+  function goPrevObjCard() {
+    cancelObjAutoNext();
+    if (objState.idx > 0) {
+      objState.idx -= 1;
+      resetObjCard();
+      renderObjDrillAll();
+    }
+  }
+
+  function goNextObjCard() {
+    cancelObjAutoNext();
+    if (objState.idx < objState.queue.length - 1) {
+      objState.idx += 1;
+      resetObjCard();
+      renderObjDrillAll();
+    } else {
+      showToast('本组选择判断题已全部刷完一轮！');
+    }
+  }
+
+  // Keyboard shortcuts for Choice/TF Card Mode
+  document.addEventListener('keydown', (e) => {
+    if (activeWorkspace !== 'obj' || objState.subMode !== 'card') return;
+    const item = objState.queue[objState.idx];
+    if (!item) return;
+    const tag = document.activeElement?.tagName;
+    if (tag && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrevObjCard();
+      return;
+    }
+    if (e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      const starred = toggleObjStar(item.id);
+      showToast(starred ? '已加入收藏夹' : '已取消收藏');
+      renderObjDrillAll();
+      return;
+    }
+
+    if (objState.cardChecked) {
+      if (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ') {
+        if (tag === 'BUTTON' && e.key === 'Enter') return;
+        e.preventDefault();
+        goNextObjCard();
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNextObjCard();
+      return;
+    }
+
+    if (item.type === 'choice') {
+      const k = e.key.toUpperCase();
+      const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', A: 'A', B: 'B', C: 'C', D: 'D' };
+      if (map[k]) {
+        e.preventDefault();
+        submitObjCard(map[k], false);
+      }
+    } else if (item.type === 'tf') {
+      const k = e.key.toLowerCase();
+      if (k === '1' || k === 't' || k === 'y') {
+        e.preventDefault();
+        submitObjCard(true, false);
+      } else if (k === '2' || k === 'f' || k === 'n') {
+        e.preventDefault();
+        submitObjCard(false, false);
+      }
+    }
+  });
+
+  // --- Mode 2: Batch Quick Quiz (25 / 50 / All) ---
+  function renderObjQuizView(stage) {
+    if (!objState.quizItems.length) buildObjQuizBatch();
+    const list = objState.quizItems;
+    const submitted = objState.quizSubmitted;
+
+    const sizeSelectorHtml = `
+      <select id="objQuizSizeSelect" class="form-input" style="width:auto; height:32px; padding:0 8px; font-size:0.8rem;" aria-label="每组小测题量">
+        <option value="25" ${objState.quizSize === 25 ? 'selected' : ''}>每组 25 题</option>
+        <option value="50" ${objState.quizSize === 50 ? 'selected' : ''}>每组 50 题</option>
+        <option value="0" ${objState.quizSize === 0 ? 'selected' : ''}>当前全部（${objState.queue.length} 题）</option>
+      </select>
+      <button type="button" class="btn btn-sm" id="btnObjQuizNewBatch">换一批小测</button>
+    `;
+
+    let bannerHtml = '';
+    if (submitted) {
+      let okCount = 0;
+      let wrongCount = 0;
+      list.forEach(item => {
+        if (objState.quizResults[item.id]?.ok) okCount += 1;
+        else wrongCount += 1;
+      });
+      const rate = list.length ? Math.round((okCount / list.length) * 100) : 0;
+      bannerHtml = `<div class="tricky-quiz-banner ${rate >= 90 ? 'graded-ok' : 'graded-warn'}">
+        <div>
+          <div class="tricky-quiz-score tabular">小测得分：${okCount} / ${list.length} 题正确（${rate}%）</div>
+          <div class="tricky-quiz-meta">${wrongCount === 0 ? '满分通关！本组选择判断全部命中。' : `有 ${wrongCount} 题答错或未答，已自动归入左侧「错题 / 薄弱待刷」。`}</div>
+        </div>
+        <div class="obj-quiz-controls">
+          ${wrongCount > 0 ? '<button type="button" class="btn btn-primary" id="btnObjQuizDrillWeak">去逐题刷薄弱错题</button>' : ''}
+          ${sizeSelectorHtml}
+        </div>
+      </div>`;
+    } else {
+      const answeredCount = list.filter(item => objState.quizAnswers[item.id] !== undefined).length;
+      bannerHtml = `<div class="tricky-quiz-banner">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">随堂小测（已作答 ${answeredCount} / ${list.length} 题）</div>
+          <div class="tricky-quiz-meta">优先从未刷和薄弱题中抽取，交卷后自动评分并同步更新 248 题掌握进度。</div>
+        </div>
+        <div class="obj-quiz-controls">
+          ${sizeSelectorHtml}
+          <button type="button" class="btn btn-primary" id="btnObjQuizSubmitTop">交卷评分</button>
+        </div>
+      </div>`;
+    }
+
+    const mastery = getObjMastery();
+    const rowsHtml = list.map((item, idx) => {
+      const q = item.q;
+      const ans = objState.quizAnswers[item.id];
+      const res = objState.quizResults[item.id];
+      const isStarred = Boolean(mastery[item.id]?.starred);
+      const trickyMeta = TRICKY_TIP_BY_ID[item.id];
+      let inputHtml = '';
+
+      if (item.type === 'choice') {
+        inputHtml = `<div class="q-stem">${escapeHtml(q.question)}</div>
+          <div class="opt-list">
+            ${q.options.map(opt => {
+              let cls = 'opt-row';
+              if (submitted) {
+                cls += ' locked';
+                if (opt.key === q.answer) cls += ' opt-correct';
+                else if (ans === opt.key) cls += ' opt-wrong';
+              } else if (ans === opt.key) {
+                cls += ' selected';
+              }
+              return `<div class="${cls}" data-oq-choice="${item.id}" data-val="${opt.key}">
+                <span class="opt-letter">${opt.key}</span>
+                <span class="opt-text">${escapeHtml(opt.text)}</span>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else {
+        const makeBtn = (val, label) => {
+          let cls = 'tf-choice';
+          if (submitted) {
+            if (val === q.answer) cls += ' opt-correct';
+            else if (ans === val) cls += ' opt-wrong';
+          } else if (ans === val) {
+            cls += ' selected';
+          }
+          return `<button type="button" class="${cls}" data-oq-tf="${item.id}" data-val="${val}" ${submitted ? 'disabled' : ''}>${label}</button>`;
+        };
+        inputHtml = `<div class="q-stem">${escapeHtml(q.question)}</div>
+          <div class="tf-pair">${makeBtn(true, `${SVG.check} 正确（√）`)}${makeBtn(false, `${SVG.cross} 错误（×）`)}</div>`;
+      }
+
+      let annoHtml = '';
+      if (submitted && res) {
+        annoHtml = `<div class="grade-annotation">
+          <div class="anno-row">
+            <div>
+              <span class="tag ${res.ok ? 'tag-ok' : 'tag-err'}" style="margin-right:8px;">${res.ok ? `${SVG.check} 正确` : `${SVG.cross} 有误`}</span>
+              <span class="anno-key">标准答案</span>
+              <span class="anno-ans">${escapeHtml(objDisplayAnswer(item))}</span>
+            </div>
+          </div>
+          ${q.note ? `<div class="anno-note">${escapeHtml(q.note)}</div>` : ''}
+          ${trickyMeta ? `<div class="tricky-tip-box"><strong>避坑点拨：</strong>${escapeHtml(trickyMeta.tip)}</div>` : ''}
+        </div>`;
+      }
+
+      return `<article class="q-item" id="objQuizRow_${item.id}">
+        <div class="q-index-col">
+          <span class="q-index-num tabular">${idx + 1}.</span>
+          <span class="q-index-pts">${TYPE_LABELS[item.type]}</span>
+          <button type="button" class="flag-toggle ${isStarred ? 'active' : ''}" data-oq-star="${item.id}">
+            ${isStarred ? SVG.flagOn : SVG.flagOff} 收藏
+          </button>
+        </div>
+        <div class="q-body-col">
+          <div class="q-status-strip">
+            <span class="tag tabular">原题 #${q.origId}</span>
+            ${trickyMeta ? '<span class="tag tricky-requeue-badge">高频易错</span>' : ''}
+            ${renderObjStatusBadge(item.id)}
+          </div>
+          ${inputHtml}
+          ${annoHtml}
+        </div>
+      </article>`;
+    }).join('');
+
+    const footerHtml = `<div class="tricky-quiz-footer">
+      <span style="font-size:0.84rem; color:var(--ink-secondary);">${submitted ? '本次小测结果已自动同步到 248 题掌握度统计。' : '做完后点击交卷评分，立即查看错题与解析。'}</span>
+      <div class="drill-action-group">
+        ${submitted
+          ? '<button type="button" class="btn btn-primary" id="btnObjQuizNewBottom">再抽一组新题</button>'
+          : '<button type="button" class="btn btn-primary btn-lg" id="btnObjQuizSubmitBottom">交卷评分</button>'}
+      </div>
+    </div>`;
+
+    stage.innerHTML = `${bannerHtml}<div>${rowsHtml}</div>${footerHtml}`;
+
+    if (!submitted) {
+      stage.querySelectorAll('[data-oq-choice]').forEach(el => {
+        el.addEventListener('click', () => {
+          objState.quizAnswers[el.dataset.oqChoice] = el.dataset.val;
+          renderObjStage();
+        });
+      });
+      stage.querySelectorAll('[data-oq-tf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          objState.quizAnswers[btn.dataset.oqTf] = btn.dataset.val === 'true';
+          renderObjStage();
+        });
+      });
+    }
+
+    stage.querySelectorAll('[data-oq-star]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const starred = toggleObjStar(btn.dataset.oqStar);
+        showToast(starred ? '已加入收藏夹' : '已取消收藏');
+        renderObjRail();
+        renderObjStage();
+      });
+    });
+
+    const sizeSel = document.getElementById('objQuizSizeSelect');
+    if (sizeSel) {
+      sizeSel.addEventListener('change', (e) => {
+        objState.quizSize = Number(e.target.value);
+        buildObjQuizBatch();
+        renderObjDrillAll();
+      });
+    }
+
+    const doNewBatch = () => {
+      buildObjQuizBatch();
+      renderObjDrillAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`已抽取新一组 ${objState.quizItems.length} 题`);
+    };
+
+    const doSubmit = () => {
+      const results = {};
+      let okCount = 0;
+      list.forEach(item => {
+        const ans = objState.quizAnswers[item.id];
+        const ok = ans === item.q.answer;
+        results[item.id] = { ok };
+        if (ok) okCount += 1;
+        recordObjOutcome(item.id, ok);
+      });
+      objState.quizSubmitted = true;
+      objState.quizResults = results;
+      renderObjDrillAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`小测完成：答对 ${okCount} / ${list.length} 题`);
+    };
+
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    bind('btnObjQuizSubmitTop', doSubmit);
+    bind('btnObjQuizSubmitBottom', doSubmit);
+    bind('btnObjQuizNewBatch', doNewBatch);
+    bind('btnObjQuizNewBottom', doNewBatch);
+    bind('btnObjQuizDrillWeak', () => {
+      objState.filter = 'weak';
+      objState.subMode = 'card';
+      buildObjQueue(false);
+      renderObjDrillAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --- Mode 3: Quick-Review Sheet Mode (All 248 or filtered) ---
+  function renderObjSheetView(stage) {
+    const list = objState.queue.filter((item, idx, arr) => arr.findIndex(x => x.id === item.id) === idx);
+    const mastery = getObjMastery();
+
+    let html = '';
+    list.forEach(item => {
+      const q = item.q;
+      const rec = mastery[item.id];
+      const st = rec?.status;
+      const isStarred = Boolean(rec?.starred);
+      const trickyMeta = TRICKY_TIP_BY_ID[item.id];
+      const individual = objState.sheetRevealed[item.id];
+      const isShown = individual !== undefined ? individual : (objState.sheetMaskMode === 'shown');
+
+      const ansText = item.type === 'tf'
+        ? (q.answer ? '√ 正确' : '× 错误')
+        : `答案：${q.answer}`;
+      const pillCls = isShown ? 'cloze-pill revealed' : 'cloze-pill masked';
+      const pillLabel = isShown ? ansText : '点击看答案';
+
+      let extraHtml = '';
+      if (item.type === 'choice') {
+        extraHtml = `<div class="tricky-sheet-opts">
+          ${q.options.map(o => `<span class="${isShown && o.key === q.answer ? 'tricky-sheet-opt-hit' : ''}">${o.key}. ${escapeHtml(o.text)}</span>`).join('')}
+        </div>`;
+      }
+
+      html += `<div class="sheet-row" id="objSheetRow_${item.id}">
+        <div class="q-index-num tabular" style="padding-top:2px;">${item.type === 'choice' ? '选' : '判'}${q.origId}</div>
+        <div>
+          <div class="sheet-stem">${escapeHtml(q.question)} <button type="button" class="${pillCls}" data-os-pill="${item.id}" title="点击翻转显示/隐藏答案">${escapeHtml(pillLabel)}</button></div>
+          ${extraHtml}
+          <div class="sheet-submeta">
+            <span>${TYPE_LABELS[item.type]}</span>
+            <span>原题 #${q.origId}</span>
+            ${trickyMeta ? '<span style="color:var(--seal-red); font-weight:600;">高频易错</span>' : ''}
+            ${q.note && isShown ? `<span style="color:var(--state-warn);">${escapeHtml(q.note)}</span>` : ''}
+          </div>
+          ${trickyMeta && isShown ? `<div class="tricky-sheet-tip"><strong>避坑点拨：</strong>${escapeHtml(trickyMeta.tip)}</div>` : ''}
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-sm btn-star ${isStarred ? 'active' : ''}" data-os-star="${item.id}" title="收藏重点">${isStarred ? '已藏' : '收藏'}</button>
+          <button type="button" class="btn btn-sm ${st === 'mastered' ? 'btn-primary' : ''}" data-os-ok="${item.id}">已熟</button>
+          <button type="button" class="btn btn-sm ${st === 'weak' ? 'btn-danger-outline' : ''}" data-os-weak="${item.id}">薄弱</button>
+        </div>
+      </div>`;
+    });
+
+    stage.innerHTML = html;
+
+    stage.querySelectorAll('[data-os-pill]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.osPill;
+        const currentlyShown = objState.sheetRevealed[id] !== undefined
+          ? objState.sheetRevealed[id]
+          : (objState.sheetMaskMode === 'shown');
+        objState.sheetRevealed[id] = !currentlyShown;
+        renderObjStage();
+      });
+    });
+
+    stage.querySelectorAll('[data-os-star]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleObjStar(btn.dataset.osStar);
+        renderObjRail();
+        renderObjStage();
+      });
+    });
+
+    stage.querySelectorAll('[data-os-ok]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setObjManualStatus(btn.dataset.osOk, 'mastered');
+        renderObjRail();
+        renderObjStage();
+      });
+    });
+
+    stage.querySelectorAll('[data-os-weak]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setObjManualStatus(btn.dataset.osWeak, 'weak');
+        renderObjRail();
+        renderObjStage();
+      });
+    });
+  }
+
+  // Wire Obj Toolbar & Rail Listeners
+  document.querySelectorAll('#objSubModeBar [data-obj-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cancelObjAutoNext();
+      objState.subMode = btn.dataset.objMode;
+      renderObjDrillAll();
+    });
+  });
+
+  const objOrderEl = document.getElementById('objOrderSelect');
+  if (objOrderEl) {
+    objOrderEl.addEventListener('change', (e) => {
+      objState.order = e.target.value;
+      buildObjQueue(false);
+      renderObjDrillAll();
+    });
+  }
+
+  const btnObjReshuffle = document.getElementById('btnObjReshuffle');
+  if (btnObjReshuffle) {
+    btnObjReshuffle.addEventListener('click', () => {
+      objState.order = 'random';
+      buildObjQueue(false);
+      renderObjDrillAll();
+      showToast('已随机打乱选择判断刷题顺序');
+    });
+  }
+
+  const objSearchEl = document.getElementById('objSearchInput');
+  if (objSearchEl) {
+    objSearchEl.addEventListener('input', () => {
+      objState.search = objSearchEl.value;
+      buildObjQueue(false);
+      renderObjDrillAll();
+    });
+  }
+
+  const chkObjAutoNext = document.getElementById('chkObjAutoNext');
+  if (chkObjAutoNext) {
+    chkObjAutoNext.addEventListener('change', () => {
+      objState.autoNext = chkObjAutoNext.checked;
+      saveJSON(STORE_OBJ_AUTONEXT, objState.autoNext);
+      showToast(objState.autoNext ? '已开启极速刷题：答对将自动跳下一题' : '已关闭自动跳转，答对后停留查看');
+    });
+  }
+
+  const btnObjSheetHide = document.getElementById('btnObjSheetHideAll');
+  if (btnObjSheetHide) {
+    btnObjSheetHide.addEventListener('click', () => {
+      objState.sheetMaskMode = 'masked';
+      objState.sheetRevealed = {};
+      renderObjStage();
+    });
+  }
+  const btnObjSheetShow = document.getElementById('btnObjSheetShowAll');
+  if (btnObjSheetShow) {
+    btnObjSheetShow.addEventListener('click', () => {
+      objState.sheetMaskMode = 'shown';
+      objState.sheetRevealed = {};
+      renderObjStage();
+    });
+  }
+
+  const btnResetObj = document.getElementById('btnResetObjMastery');
+  if (btnResetObj) {
+    btnResetObj.addEventListener('click', () => {
+      if (!confirm('确定重置全部 248 道选择判断题的刷题记录吗（收藏夹也会清空）？')) return;
+      saveJSON(STORE_OBJ_MASTERY, {});
+      buildObjQueue(false);
+      renderObjDrillAll();
+      showToast('选择判断刷题记录已重置');
+    });
+  }
+
   // Pre-build initial queues cleanly
   buildFillQueue(false);
   buildTrickyQueue(false);
+  buildObjQueue(false);
 })();
 
   </script>
